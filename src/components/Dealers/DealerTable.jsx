@@ -77,10 +77,33 @@ const TABLE_HEADERS = [
   { id: "progress",  label: "Progress",     sortable: false },
   { id: "services",  label: "Services",     sortable: false },
   { id: "status",    label: "Status",       sortable: false },
+  { id: "appStatus", label: "App Status",   sortable: false },
   { id: "cancelRate",label: "Perf.",        sortable: false },
   { id: "createdAt", label: "Created",      sortable: true },
   { id: "actions",   label: "Actions",      sortable: false },
 ];
+
+// Header (~56px) + 8 dealer rows (~78px each); beyond that the table scrolls.
+const TABLE_MAX_HEIGHT = 680;
+
+// Columns pinned to the left while the rest scroll horizontally. Widths are
+// fixed so the second column's `left` offset lines up exactly with the first.
+const STICKY_COLUMNS = {
+  id: {
+    position: "sticky",
+    left: 0,
+    width: 56,
+    minWidth: 56,
+    maxWidth: 56,
+    boxSizing: "border-box",
+  },
+  shopName: {
+    position: "sticky",
+    left: 56,
+    minWidth: 220,
+    boxShadow: "inset -1px 0 0 #e2e8f0",
+  },
+};
 
 const STAGE_STYLES = {
   new:            { color: "#0369a1", bgColor: "#f0f9ff", icon: <PendingIcon fontSize="inherit" /> },
@@ -95,6 +118,13 @@ const STAGE_STYLES = {
 const formatDate = (dateStr) => {
   if (!dateStr) return "—";
   return new Date(dateStr).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+};
+
+const formatDateTime = (dateStr) => {
+  if (!dateStr) return "—";
+  return new Date(dateStr).toLocaleString("en-IN", {
+    day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit",
+  });
 };
 
 // Purely presentational: the parent page owns stage/search/sort/page and
@@ -322,19 +352,23 @@ const DealerTable = ({
         </Typography>
       </Box>
 
-      {/* Table */}
-      <TableContainer
-        component={Paper}
-        elevation={3}
-        sx={{ borderRadius: 3, overflow: "auto", border: "1px solid #edf2f7" }}
-      >
-        <Table id="dealer-table-mui" ref={tableRef} sx={{ minWidth: 1100 }}>
-          <TableHead sx={{ backgroundColor: "#2e83ff" }}>
+      {/* Table: ~8 rows visible, then vertical scroll; # and Shop Details stay pinned on horizontal scroll */}
+      <Paper elevation={3} sx={{ borderRadius: 3, overflow: "hidden", border: "1px solid #edf2f7" }}>
+      <TableContainer sx={{ maxHeight: TABLE_MAX_HEIGHT, overflow: "auto" }}>
+        <Table id="dealer-table-mui" ref={tableRef} stickyHeader sx={{ minWidth: 1100 }}>
+          <TableHead>
             <TableRow>
               {TABLE_HEADERS.map(h => (
                 <TableCell
                   key={h.id}
-                  sx={{ color: "white", fontWeight: 700, py: 2, whiteSpace: "nowrap" }}
+                  sx={{
+                    color: "white",
+                    fontWeight: 700,
+                    py: 2,
+                    whiteSpace: "nowrap",
+                    bgcolor: "#2e83ff",
+                    ...(STICKY_COLUMNS[h.id] && { ...STICKY_COLUMNS[h.id], zIndex: 3 }),
+                  }}
                 >
                   {h.sortable ? (
                     <TableSortLabel
@@ -360,7 +394,7 @@ const DealerTable = ({
           <TableBody>
             {parentLoading ? (
               <TableRow>
-                <TableCell colSpan={11} align="center" sx={{ py: 10 }}>
+                <TableCell colSpan={12} align="center" sx={{ py: 10 }}>
                   <CircularProgress size={40} />
                   <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
                     Loading dealers...
@@ -369,7 +403,7 @@ const DealerTable = ({
               </TableRow>
             ) : rows.length === 0 ? (
               <TableRow>
-                <TableCell colSpan={11} align="center" sx={{ py: 8 }}>
+                <TableCell colSpan={12} align="center" sx={{ py: 8 }}>
                   <Typography variant="body1" color="text.secondary" sx={{ fontStyle: "italic" }}>
                     No dealers found matching your criteria.
                   </Typography>
@@ -388,16 +422,34 @@ const DealerTable = ({
                     hover
                     sx={{
                       "&:hover": { bgcolor: "#f8fafc" },
+                      "&:hover .sticky-cell": { bgcolor: "#f8fafc" },
                       bgcolor: isBlocked ? "#fff8f8" : "inherit",
                     }}
                   >
                     {/* # */}
-                    <TableCell sx={{ color: "#94a3b8", fontWeight: 600, fontSize: "0.8rem", width: 48 }}>
+                    <TableCell
+                      className="sticky-cell"
+                      sx={{
+                        color: "#94a3b8",
+                        fontWeight: 600,
+                        fontSize: "0.8rem",
+                        ...STICKY_COLUMNS.id,
+                        zIndex: 1,
+                        bgcolor: isBlocked ? "#fff8f8" : "#fff",
+                      }}
+                    >
                       {page * rowsPerPage + index + 1}
                     </TableCell>
 
                     {/* Shop Details */}
-                    <TableCell sx={{ minWidth: 200 }}>
+                    <TableCell
+                      className="sticky-cell"
+                      sx={{
+                        ...STICKY_COLUMNS.shopName,
+                        zIndex: 1,
+                        bgcolor: isBlocked ? "#fff8f8" : "#fff",
+                      }}
+                    >
                       <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
                         <Avatar
                           sx={{
@@ -579,6 +631,42 @@ const DealerTable = ({
                       />
                     </TableCell>
 
+                    {/* Provider app: session (login/logout) + availability (online/offline) */}
+                    <TableCell sx={{ minWidth: 110 }}>
+                      <Stack spacing={0.5}>
+                        <Tooltip
+                          title={
+                            dealer.appLoggedIn
+                              ? `Last login: ${formatDateTime(dealer.lastLoginAt)}`
+                              : `Last logout: ${formatDateTime(dealer.lastLogoutAt)}`
+                          }
+                        >
+                          <Chip
+                            label={dealer.appLoggedIn ? "Logged In" : "Logged Out"}
+                            size="small"
+                            color={dealer.appLoggedIn ? "primary" : "default"}
+                            variant={dealer.appLoggedIn ? "filled" : "outlined"}
+                            sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700, "& .MuiChip-label": { px: 0.75 } }}
+                          />
+                        </Tooltip>
+                        <Tooltip
+                          title={
+                            dealer.online
+                              ? `Online since: ${formatDateTime(dealer.activeSince)}`
+                              : `Last seen: ${formatDateTime(dealer.lastSeen)}`
+                          }
+                        >
+                          <Chip
+                            label={dealer.online ? "Online" : "Offline"}
+                            size="small"
+                            color={dealer.online ? "success" : "default"}
+                            variant={dealer.online ? "filled" : "outlined"}
+                            sx={{ height: 20, fontSize: "0.65rem", fontWeight: 700, "& .MuiChip-label": { px: 0.75 } }}
+                          />
+                        </Tooltip>
+                      </Stack>
+                    </TableCell>
+
                     {/* Performance */}
                     <TableCell sx={{ minWidth: 80 }}>
                       <Tooltip
@@ -621,6 +709,7 @@ const DealerTable = ({
             )}
           </TableBody>
         </Table>
+      </TableContainer>
 
         <TablePagination
           rowsPerPageOptions={[10, 25, 50, 100]}
@@ -632,7 +721,7 @@ const DealerTable = ({
           onRowsPerPageChange={(e) => onRowsPerPageChange(parseInt(e.target.value, 10))}
           sx={{ borderTop: "1px solid #edf2f7" }}
         />
-      </TableContainer>
+      </Paper>
 
       {/* Quick Action Menu */}
       <Menu
