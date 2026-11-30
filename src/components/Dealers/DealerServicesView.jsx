@@ -70,7 +70,7 @@ const DealerServicesView = ({ dealerId }) => {
   const getImageUrl = (image) => {
     if (!image) return null;
     if (image.startsWith("http")) return image;
-    return `${process.env.REACT_APP_API_IMAGE_URL || "https://api.mrbikedoctor.cloud"}/${image}`;
+    return `${process.env.REACT_APP_API_IMAGE_URL || "https://api.mrbikedoctor.com"}/${image}`;
   };
 
   return (

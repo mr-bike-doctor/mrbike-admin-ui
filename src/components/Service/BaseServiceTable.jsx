@@ -33,7 +33,7 @@ import EditIcon from "@mui/icons-material/Edit";
 import DeleteIcon from "@mui/icons-material/Delete";
 import InventoryIcon from "@mui/icons-material/Inventory";
 
-const API_IMAGE_BASE = "https://api.mrbikedoctor.cloud/";
+const API_IMAGE_BASE = "https://api.mrbikedoctor.com/";
 
 const BaseServiceTable = ({
   datas,

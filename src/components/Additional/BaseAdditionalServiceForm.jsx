@@ -28,7 +28,7 @@ const AI_API_URL = process.env.REACT_APP_AI_API_URL || "/ai/generate";
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "";
   if (imagePath.startsWith("http")) return imagePath;
-  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.cloud/";
+  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.com/";
   return `${baseUrl}${imagePath}`;
 };
 

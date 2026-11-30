@@ -272,7 +272,7 @@ const Alladmins = ({ triggerDownloadExcel, triggerDownloadPDF }) => {
     const newStatus = admin.status === "active" ? "inactive" : "active";
     try {
       const response = await fetch(
-        `https://api.mrbikedoctor.cloud/bikedoctor/adminauth/update-status/${admin._id}`,
+        `https://api.mrbikedoctor.com/bikedoctor/adminauth/update-status/${admin._id}`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -320,7 +320,7 @@ const Alladmins = ({ triggerDownloadExcel, triggerDownloadPDF }) => {
 
     try {
       const response = await fetch(
-        `https://api.mrbikedoctor.cloud/bikedoctor/adminauth/admin/${editAdmin._id}`,
+        `https://api.mrbikedoctor.com/bikedoctor/adminauth/admin/${editAdmin._id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

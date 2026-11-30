@@ -14,7 +14,7 @@ import { getApiErrorMessage } from "../../utils/apiError";
 //         const fetchDealer = async () => {
 //             try {
 //                 // const res = await axios.get(`${process.env.REACT_APP_API_BASE_URL}/dealerAuth/pending-registrations`, {
-//                 const res = await axios.get(`https://api.mrbikedoctor.cloud/bikedoctor/dealerAuth/pending-registrations/6877f0acaf7a544745bf5295`);
+//                 const res = await axios.get(`https://api.mrbikedoctor.com/bikedoctor/dealerAuth/pending-registrations/6877f0acaf7a544745bf5295`);
 //                 console.log("Res data", res.data)
 //                 if (res.data.success) {
 //                     setDealerData(res.data.vendor);
@@ -62,7 +62,7 @@ const UpdateDealerVerify = () => {
     useEffect(() => {
         const fetchDealer = async () => {
             try {
-                const res = await axios.get(`https://api.mrbikedoctor.cloud/bikedoctor/dealerAuth/pending-registrations/${id}`);
+                const res = await axios.get(`https://api.mrbikedoctor.com/bikedoctor/dealerAuth/pending-registrations/${id}`);
                 console.log("Res data", res.data);
                 if (res.data.success) {
                     setDealerData(res.data.vendor);
@@ -113,8 +113,8 @@ const UpdateDealerVerify = () => {
                 try {
                     console.log("formData", id)
                     const response = await axios.put(
-                        // `https://api.mrbikedoctor.cloud/bikedoctor/dealerAuth/approve/${id}`,
-                        `https://api.mrbikedoctor.cloud/bikedoctor/dealerAuth/approve/${id}`,
+                        // `https://api.mrbikedoctor.com/bikedoctor/dealerAuth/approve/${id}`,
+                        `https://api.mrbikedoctor.com/bikedoctor/dealerAuth/approve/${id}`,
                         {},
                         {
                             headers: {
@@ -137,7 +137,7 @@ const UpdateDealerVerify = () => {
             } else if (result.isDenied) {
                 try {
                     const response = await axios.put(
-                        `https://api.mrbikedoctor.cloud/bikedoctor/dealerAuth/reject/${id}`,
+                        `https://api.mrbikedoctor.com/bikedoctor/dealerAuth/reject/${id}`,
                         {},
                         {
                             headers: {
@@ -196,18 +196,18 @@ const DealerForm = ({ dealerData, dealerId, isEdit, isVerified, showApprovalDial
     const [, setShopImages] = useState([]);
     const [existingShopImages, setExistingShopImages] = useState(
         isEdit && dealerData?.shopImages?.length > 0
-            ? dealerData.shopImages.map(img => `https://api.mrbikedoctor.cloud/${img}`)
+            ? dealerData.shopImages.map(img => `https://api.mrbikedoctor.com/${img}`)
             : []
     );
     const [existingImages, setExistingImages] = useState({
         panCardFront: isEdit && dealerData?.documents?.panCardFront
-            ? `https://api.mrbikedoctor.cloud/${dealerData.documents.panCardFront}`
+            ? `https://api.mrbikedoctor.com/${dealerData.documents.panCardFront}`
             : null,
         aadharFront: isEdit && dealerData?.documents?.aadharFront
-            ? `https://api.mrbikedoctor.cloud/${dealerData.documents.aadharFront}`
+            ? `https://api.mrbikedoctor.com/${dealerData.documents.aadharFront}`
             : null,
         aadharBack: isEdit && dealerData?.documents?.aadharBack
-            ? `https://api.mrbikedoctor.cloud/${dealerData.documents.aadharBack}`
+            ? `https://api.mrbikedoctor.com/${dealerData.documents.aadharBack}`
             : null,
     });
     const handleMultipleImages = (e) => {

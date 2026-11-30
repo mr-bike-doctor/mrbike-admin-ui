@@ -29,7 +29,7 @@ const EMPTY_ARRAY = [];
 
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "";
-  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.cloud/";
+  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.com/";
   
   if (imagePath.startsWith("http")) {
     if (imagePath.includes("localhost:8001")) {

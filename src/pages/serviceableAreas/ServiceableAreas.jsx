@@ -674,7 +674,7 @@ const ServiceableAreas = () => {
           <Stack spacing={3} sx={{ mt: 1 }}>
             {googleError && (
               <Alert severity="error">
-                {googleError} Production must allow https://admin.mrbikedoctor.cloud/*.
+                {googleError} Production must allow https://admin.mrbikedoctor.com/*.
               </Alert>
             )}
             <TextField

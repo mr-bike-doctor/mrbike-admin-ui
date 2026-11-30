@@ -37,7 +37,7 @@ const EMPTY_ARRAY = [];
 
 const getImageUrl = (imagePath) => {
   if (!imagePath) return "";
-  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.cloud/";
+  const baseUrl = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.com/";
   
   // Handle absolute URLs that might point to localhost from dev database
   if (imagePath.startsWith("http")) {
