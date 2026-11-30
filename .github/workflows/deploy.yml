@@ -34,6 +34,10 @@ jobs:
               echo "Missing required GitHub Actions secret: REACT_APP_GOOGLE_MAPS_KEY"
               exit 1
             fi
+            # Pin API URLs so a stale .env on the VPS cannot override them.
+            REACT_APP_API_BASE_URL="https://api.mrbikedoctor.com/bikedoctor" \
+            REACT_APP_IMAGE_BASE_URL="https://api.mrbikedoctor.com/" \
+            REACT_APP_API_IMAGE_URL="https://api.mrbikedoctor.com" \
             REACT_APP_GOOGLE_MAPS_KEY="$REACT_APP_GOOGLE_MAPS_KEY" npm run build
 
             echo "Updating nginx build folder..."
