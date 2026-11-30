@@ -32,7 +32,7 @@ import {
 } from "@mui/icons-material";
 import CustomerDetailsModal from "./CustomerDetailsModal";
 
-const API_IMAGE_BASE = "https://api.mrbikedoctor.cloud/";
+const API_IMAGE_BASE = "https://api.mrbikedoctor.com/";
 
 const CustomerTable = ({ datas, loading, onRefresh }) => {
   const [page, setPage] = useState(0);

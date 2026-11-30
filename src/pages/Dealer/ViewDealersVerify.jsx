@@ -29,7 +29,7 @@ const ImagePreview = ({ src, label }) => {
   const getSrc = (path) => {
     if (!path) return "";
     if (path.startsWith("http")) return path;
-    const baseUrl = "https://api.mrbikedoctor.cloud";
+    const baseUrl = "https://api.mrbikedoctor.com";
     return `${baseUrl}${path.startsWith("/") ? "" : "/"}${path}`;
   };
 
@@ -82,7 +82,7 @@ const ViewDealersVerify = () => {
     const fetchDealer = async () => {
       try {
         const res = await fetch(
-          `https://api.mrbikedoctor.cloud/bikedoctor/dealer/view/${id}`,
+          `https://api.mrbikedoctor.com/bikedoctor/dealer/view/${id}`,
         );
         const data = await res.json();
         console.log("Data", data);

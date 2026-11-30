@@ -50,7 +50,7 @@ import { getAllBookings } from "../../api";
 import BookingDetailsDialog from "../Booking/BookingDetailsDialog";
 import { getBookingAmount, getStatusConfig } from "../Booking/bookingHelpers";
 
-const API_IMAGE_BASE = "https://api.mrbikedoctor.cloud/";
+const API_IMAGE_BASE = "https://api.mrbikedoctor.com/";
 
 const TABS = [
   { label: "Profile", icon: <PersonIcon fontSize="small" /> },

@@ -56,7 +56,7 @@ const ViewUserDetails = () => {
   const { id } = useParams();
   const navigate = useNavigate();
 
-  const IMAGE_BASE_URL = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.cloud/";
+  const IMAGE_BASE_URL = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.com/";
 
   const { data: user, isLoading: loading } = useGetCustomerByIdQuery(id);
   const { data: referredCustomersData, isFetching: referredLoading, isError: referredError } =
