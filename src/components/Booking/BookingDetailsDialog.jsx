@@ -28,7 +28,6 @@ import {
   Phone as PhoneIcon,
   DirectionsBike as BikeIcon,
   EditNote as NoteIcon,
-  VerifiedUser as SecurityIcon,
   EventNote as CalendarIcon,
   Cancel as CancelIcon,
   ReceiptLong as InvoiceIcon,
@@ -613,11 +612,11 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                 </Paper>
               </Grid>
 
-              {/* Section 4: Verification & Security */}
+              {/* Section 4: Booking record */}
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
                   <Avatar sx={{ bgcolor: "primary.soft", width: 32, height: 32 }}>
-                    <SecurityIcon sx={{ color: "primary.main", fontSize: 18 }} />
+                    <CalendarIcon sx={{ color: "primary.main", fontSize: 18 }} />
                   </Avatar>
                   <Typography
                     variant="subtitle2"
@@ -629,7 +628,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                       fontSize: "0.75rem",
                     }}
                   >
-                    Security & Verification
+                    Booking Record
                   </Typography>
                 </Box>
                 <Paper
