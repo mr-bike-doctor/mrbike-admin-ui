@@ -636,7 +636,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                   sx={{ p: 3.5, borderRadius: 4, bgcolor: "#f1f5f9", border: "1px solid #e2e8f0" }}
                 >
                   <Grid container spacing={4} alignItems="center">
-                    <Grid item xs={6} sm={3}>
+                    <Grid item xs={6} sm={6}>
                       <Typography
                         variant="caption"
                         sx={{ color: "#64748b", fontWeight: 700, mb: 1, display: "block", textTransform: "uppercase", fontSize: "0.65rem" }}
@@ -650,7 +650,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item xs={6} sm={3}>
+                    <Grid item xs={6} sm={6}>
                       <Typography
                         variant="caption"
                         sx={{ color: "#64748b", fontWeight: 700, mb: 1, display: "block", textTransform: "uppercase", fontSize: "0.65rem" }}
@@ -679,6 +679,9 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                       />
                     </Grid>
                   </Grid>
+                  <Typography variant="caption" sx={{ color: "#64748b", display: "block", mt: 3 }}>
+                    Pickup and delivery codes are shared only with the customer and assigned provider.
+                  </Typography>
                 </Paper>
               </Grid>
 
