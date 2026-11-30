@@ -19,7 +19,7 @@ export const useNetwork = () => useContext(NetworkContext);
 
 const API_BASE_URL =
   process.env.REACT_APP_API_BASE_URL ||
-  "https://api.mrbikedoctor.cloud/bikedoctor";
+  "https://api.mrbikedoctor.com/bikedoctor";
 
 const HEARTBEAT_INTERVAL_MS = 5000;
 

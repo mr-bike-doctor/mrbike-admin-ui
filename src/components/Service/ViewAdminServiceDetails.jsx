@@ -35,7 +35,7 @@ const ViewAdminServiceDetails = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   
-  const IMAGE_BASE_URL = "https://api.mrbikedoctor.cloud/";
+  const IMAGE_BASE_URL = "https://api.mrbikedoctor.com/";
 
   // Use Redux state as primary source
   const serviceFromStore = useSelector((state) => selectServiceById(state, id));

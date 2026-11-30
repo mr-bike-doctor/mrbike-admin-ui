@@ -1,6 +1,6 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "https://api.mrbikedoctor.cloud/bikedoctor";
+const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || "https://api.mrbikedoctor.com/bikedoctor";
 
 export const baseApi = createApi({
   reducerPath: 'api',

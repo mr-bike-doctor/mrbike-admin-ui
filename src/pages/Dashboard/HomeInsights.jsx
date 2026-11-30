@@ -16,7 +16,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import PageHeader from "../../components/Global/PageHeader";
 import { getMostBookedForCity, getTopGaragesForCity } from "../../api";
 
-const API_IMAGE_BASE = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.cloud/";
+const API_IMAGE_BASE = process.env.REACT_APP_IMAGE_BASE_URL || "https://api.mrbikedoctor.com/";
 
 const getImageUrl = (path) => {
   if (!path) return null;

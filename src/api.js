@@ -9,7 +9,7 @@ axios.defaults.withCredentials = true;
 
 export const API_BASE_URL =
   process.env.REACT_APP_API_BASE_URL ||
-  "https://api.mrbikedoctor.cloud/bikedoctor";
+  "https://api.mrbikedoctor.com/bikedoctor";
 
 // New backend surface — same host, but under /api/v1 instead of /bikedoctor.
 // Service Categories, Bike Compatibility (read-only) and Home Insights
@@ -17,7 +17,7 @@ export const API_BASE_URL =
 export const API_V1_BASE_URL =
   API_BASE_URL.replace(/\/bikedoctor\/?$/, "") + "/api/v1";
 
-export const IMAGE_BASE_URL = "https://api.mrbikedoctor.cloud";
+export const IMAGE_BASE_URL = "https://api.mrbikedoctor.com";
 
 const getAuthToken = () => localStorage.getItem("adminToken");
 
