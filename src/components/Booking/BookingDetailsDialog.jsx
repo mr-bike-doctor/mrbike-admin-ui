@@ -28,7 +28,6 @@ import {
   Phone as PhoneIcon,
   DirectionsBike as BikeIcon,
   EditNote as NoteIcon,
-  VerifiedUser as SecurityIcon,
   EventNote as CalendarIcon,
   Cancel as CancelIcon,
   ReceiptLong as InvoiceIcon,
@@ -613,11 +612,11 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                 </Paper>
               </Grid>
 
-              {/* Section 4: Verification & Security */}
+              {/* Section 4: Booking record */}
               <Grid item xs={12}>
                 <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mb: 2 }}>
                   <Avatar sx={{ bgcolor: "primary.soft", width: 32, height: 32 }}>
-                    <SecurityIcon sx={{ color: "primary.main", fontSize: 18 }} />
+                    <CalendarIcon sx={{ color: "primary.main", fontSize: 18 }} />
                   </Avatar>
                   <Typography
                     variant="subtitle2"
@@ -629,7 +628,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                       fontSize: "0.75rem",
                     }}
                   >
-                    Security & Verification
+                    Booking Record
                   </Typography>
                 </Box>
                 <Paper
@@ -637,7 +636,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                   sx={{ p: 3.5, borderRadius: 4, bgcolor: "#f1f5f9", border: "1px solid #e2e8f0" }}
                 >
                   <Grid container spacing={4} alignItems="center">
-                    <Grid item xs={6} sm={3}>
+                    <Grid item xs={6} sm={6}>
                       <Typography
                         variant="caption"
                         sx={{ color: "#64748b", fontWeight: 700, mb: 1, display: "block", textTransform: "uppercase", fontSize: "0.65rem" }}
@@ -651,7 +650,7 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                         </Typography>
                       </Box>
                     </Grid>
-                    <Grid item xs={6} sm={3}>
+                    <Grid item xs={6} sm={6}>
                       <Typography
                         variant="caption"
                         sx={{ color: "#64748b", fontWeight: 700, mb: 1, display: "block", textTransform: "uppercase", fontSize: "0.65rem" }}
@@ -680,6 +679,9 @@ const BookingDetailsDialog = ({ open, booking, onClose, onRefresh }) => {
                       />
                     </Grid>
                   </Grid>
+                  <Typography variant="caption" sx={{ color: "#64748b", display: "block", mt: 3 }}>
+                    Pickup and delivery codes are shared only with the customer and assigned provider.
+                  </Typography>
                 </Paper>
               </Grid>
 
